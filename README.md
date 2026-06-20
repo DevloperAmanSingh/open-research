@@ -43,10 +43,19 @@ make migrate
 make test
 ```
 
+## Demo (Phase 1)
+
+```bash
+make up && make migrate
+make ingest path=papers/attention.pdf      # Docling -> chunks -> bge -> Qdrant
+make ask q="What BLEU does the Transformer (big) reach on WMT14 EN-DE?"
+# -> grounded answer with [chunk_id] citations (page-located)
+```
+
 ## Status
 
 - [x] Phase 0 — Foundations & skeleton
-- [ ] Phase 1 — Ingestion + vector slice
+- [x] Phase 1 — Ingestion + vector slice
 - [ ] Phase 2 — Knowledge graph
 - [ ] Phase 3 — Multi-agent orchestration
 - [ ] Phase 4 — Hardening + eval-in-CI
