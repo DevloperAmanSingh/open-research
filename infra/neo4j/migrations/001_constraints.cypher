@@ -1,0 +1,8 @@
+CREATE CONSTRAINT paper_id IF NOT EXISTS FOR (p:Paper) REQUIRE p.paper_id IS UNIQUE;
+CREATE CONSTRAINT paper_doi IF NOT EXISTS FOR (p:Paper) REQUIRE p.doi IS UNIQUE;
+CREATE CONSTRAINT chunk_id IF NOT EXISTS FOR (c:Chunk) REQUIRE c.chunk_id IS UNIQUE;
+CREATE CONSTRAINT concept_id IF NOT EXISTS FOR (k:Concept) REQUIRE k.concept_id IS UNIQUE;
+CREATE CONSTRAINT author_id IF NOT EXISTS FOR (a:Author) REQUIRE a.author_id IS UNIQUE;
+CREATE CONSTRAINT venue_id IF NOT EXISTS FOR (v:Venue) REQUIRE v.venue_id IS UNIQUE;
+CREATE INDEX concept_name IF NOT EXISTS FOR (k:Concept) ON (k.name);
+CREATE INDEX paper_title IF NOT EXISTS FOR (p:Paper) ON (p.title);
