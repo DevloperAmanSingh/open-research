@@ -1,0 +1,15 @@
+[
+  {
+    "paper": "Attention Is All You Need",
+    "question": "What BLEU score does the Transformer (big) achieve on WMT 2014 English-to-German?",
+    "expected_section": "results"
+  },
+  {
+    "question": "What are the two sub-layers in each encoder layer of the Transformer?",
+    "expected_section": "model-architecture"
+  },
+  {
+    "question": "What optimizer and learning-rate schedule are used to train the model?",
+    "expected_section": "training"
+  }
+]
