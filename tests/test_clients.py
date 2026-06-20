@@ -1,8 +1,8 @@
 import pytest
 
+from openresearch.clients.config import OpenAlexSettings
 from openresearch.clients.neo4j import Neo4jStore
 from openresearch.clients.openalex import OpenAlexClient
-from openresearch.clients.config import Neo4jSettings, OpenAlexSettings
 
 
 def test_neo4j_healthcheck_true_on_ping(monkeypatch):

@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.12"
+      - name: Sync deps (no heavy embeddings extra)
+        run: uv sync --extra llm --extra stores
+      - name: Lint
+        run: uv run ruff check .
+      - name: Type-check
+        run: uv run mypy src/openresearch
+      - name: Unit tests
+        run: uv run pytest

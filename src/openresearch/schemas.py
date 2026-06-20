@@ -1,23 +1,23 @@
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class ChunkKind(str, Enum):
+class ChunkKind(StrEnum):
     text = "text"
     table = "table"
     figure_caption = "figure_caption"
     equation = "equation"
 
 
-class ConceptKind(str, Enum):
+class ConceptKind(StrEnum):
     method = "Method"
     dataset = "Dataset"
     metric = "Metric"
     model = "Model"
 
 
-class Route(str, Enum):
+class Route(StrEnum):
     local = "local"
     graph = "graph"
     hybrid = "hybrid"
