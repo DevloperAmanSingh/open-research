@@ -5,7 +5,9 @@ def test_chunk_id_is_deterministic():
     a = make_chunk_id("paper1", "results/table-2", 3)
     b = make_chunk_id("paper1", "results/table-2", 3)
     assert a == b
-    assert len(a) == 16
+    # UUID5 format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (36 chars)
+    assert len(a) == 36
+    assert "-" in a
 
 
 def test_chunk_id_varies_with_inputs():
