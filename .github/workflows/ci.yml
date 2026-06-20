@@ -12,8 +12,8 @@ jobs:
       - uses: astral-sh/setup-uv@v3
         with:
           python-version: "3.12"
-      - name: Sync deps (no heavy embeddings extra)
-        run: uv sync --extra llm --extra stores
+      - name: Sync deps (no heavy embeddings/parsing extras)
+        run: uv sync --extra llm --extra stores --extra api
       - name: Lint
         run: uv run ruff check .
       - name: Type-check

@@ -33,3 +33,14 @@ logs:
 
 migrate:
 	uv run python infra/neo4j/migrate.py
+
+.PHONY: api ingest ask
+
+api:
+	uv run uvicorn openresearch.api.app:app --reload
+
+ingest:
+	uv run python -m openresearch.cli ingest $(path)
+
+ask:
+	uv run python -m openresearch.cli ask "$(q)"

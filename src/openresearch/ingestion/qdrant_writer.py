@@ -15,7 +15,9 @@ def ensure_collection(store: QdrantStore, dense_dim: int) -> None:
         return
     client.create_collection(
         collection_name=COLLECTION,
-        vectors_config={"dense": models.VectorParams(size=dense_dim, distance=models.Distance.COSINE)},
+        vectors_config={
+            "dense": models.VectorParams(size=dense_dim, distance=models.Distance.COSINE)
+        },
         sparse_vectors_config={"bm25": models.SparseVectorParams()},
     )
 
